@@ -40,15 +40,15 @@ def plot_learning_curve(
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4))
 
-    ax1.plot(epochs, train_losses, marker="o", label="Train Loss")
-    ax1.plot(epochs, val_losses, marker="o", label="Val Loss")
+    ax1.plot(epochs, train_losses, label="Train Loss")
+    ax1.plot(epochs, val_losses, label="Val Loss")
     ax1.set_title("Loss Curve")
     ax1.set_xlabel("Epoch")
     ax1.set_ylabel("Loss")
     ax1.legend()
     ax1.grid(True, alpha=0.3)
 
-    ax2.plot(epochs, val_f1s, marker="o", color="green", label="Val Macro F1")
+    ax2.plot(epochs, val_f1s, color="green", label="Val Macro F1")
     ax2.set_title("Validation Macro F1")
     ax2.set_xlabel("Epoch")
     ax2.set_ylabel("Macro F1")
