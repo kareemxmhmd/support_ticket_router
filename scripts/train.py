@@ -78,7 +78,11 @@ def main(config_path: str | Path = "configs/config.yaml") -> None:
         num_classes=len(label_map),
     ).to(device)
 
-    optimizer = torch.optim.AdamW(model.parameters(), lr=2e-5, weight_decay=0.01)
+    optimizer = torch.optim.AdamW(
+        model.parameters(),
+        lr=config["training"]["learning_rate"],
+        weight_decay=0.01,
+    )
     criterion = nn.CrossEntropyLoss()
 
     result = fit(
@@ -87,7 +91,7 @@ def main(config_path: str | Path = "configs/config.yaml") -> None:
         val_loader=val_loader,
         optimizer=optimizer,
         criterion=criterion,
-        epochs=4,
+        epochs=config["training"]["epochs"],
         device=device,
         artifacts_dir=artifacts_dir,
     )
