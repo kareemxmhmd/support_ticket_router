@@ -48,9 +48,13 @@ class TicketDataset(Dataset):
         if label_str not in self.label_map:
             raise KeyError(f"Unknown label: {label_str!r}")
 
-        encoding = self.tokenizer.encode(text)
-        input_ids = encoding.ids[: self.max_len]
-        attention_mask = [1] * len(input_ids)
+        encoding = self.tokenizer(
+            text,
+            truncation=True,
+            max_length=self.max_len,
+        )
+        input_ids = encoding["input_ids"]
+        attention_mask = encoding["attention_mask"]
 
         return {
             "input_ids": input_ids,
