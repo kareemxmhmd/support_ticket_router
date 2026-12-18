@@ -3,11 +3,8 @@ from pathlib import Path
 import pandas as pd
 import torch
 import torch.nn as nn
-from tokenizers import Tokenizer
-from tokenizers.models import WordLevel
-from tokenizers.pre_tokenizers import Whitespace
-from tokenizers.trainers import WordLevelTrainer
 from torch.utils.data import DataLoader
+from transformers import AutoTokenizer
 
 from src.data.dataset import TicketDataset, build_label_map, make_collate_fn
 from src.model.classifier import TicketClassifier
@@ -16,15 +13,7 @@ from src.training.trainer import fit
 from src.config import load_config
 
 
-def train_tokenizer(texts: list[str], output_path: Path) -> Tokenizer:
-    tokenizer = Tokenizer(WordLevel(unk_token="[UNK]"))
-    tokenizer.pre_tokenizer = Whitespace()
-    trainer = WordLevelTrainer(special_tokens=["[PAD]", "[UNK]"])
-    tokenizer.train_from_iterator(texts, trainer=trainer)
-
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    tokenizer.save(str(output_path))
-    return tokenizer
+MODEL_NAME = "distilbert-base-uncased"
 
 
 def main(config_path: str | Path = "configs/config.yaml") -> None:
@@ -44,11 +33,9 @@ def main(config_path: str | Path = "configs/config.yaml") -> None:
         output_path=artifacts_dir / "label_map.json",
     )
 
-    tokenizer = train_tokenizer(
-        train_df["text"].tolist(),
-        output_path=artifacts_dir / "tokenizer.json",
-    )
-    pad_token_id = tokenizer.token_to_id("[PAD]")
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+    tokenizer.save_pretrained(artifacts_dir / "tokenizer")
+    pad_token_id = tokenizer.pad_token_id
 
     max_len = config["data"]["max_len"]
     batch_size = config["training"]["batch_size"]
@@ -87,12 +74,11 @@ def main(config_path: str | Path = "configs/config.yaml") -> None:
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = TicketClassifier(
-        vocab_size=tokenizer.get_vocab_size(),
+        model_name=MODEL_NAME,
         num_classes=len(label_map),
-        pad_token_id=pad_token_id,
     ).to(device)
 
-    optimizer = torch.optim.AdamW(model.parameters(), lr=config["training"]["learning_rate"])
+    optimizer = torch.optim.AdamW(model.parameters(), lr=2e-5, weight_decay=0.01)
     criterion = nn.CrossEntropyLoss()
 
     result = fit(
@@ -101,7 +87,7 @@ def main(config_path: str | Path = "configs/config.yaml") -> None:
         val_loader=val_loader,
         optimizer=optimizer,
         criterion=criterion,
-        epochs=config["training"]["epochs"],
+        epochs=4,
         device=device,
         artifacts_dir=artifacts_dir,
     )
