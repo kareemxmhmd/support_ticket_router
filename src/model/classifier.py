@@ -9,7 +9,7 @@ class TicketClassifier(nn.Module):
         vocab_size: int,
         num_classes: int,
         embed_dim: int = 128,
-        dropout: float = 0.2,
+        dropout: float = 0.5,
         pad_token_id: int = 0,
     ) -> None:
         super().__init__()
