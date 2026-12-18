@@ -1,7 +1,7 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 
-from src.api.schemas import HealthResponse, PredictionResponse, TicketRequest
+from serving.schemas import HealthResponse, PredictionResponse, TicketRequest
 from src.inference.predictor import TicketPredictor
 from src.config import load_config
 
