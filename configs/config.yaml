@@ -11,7 +11,7 @@ data:
   train_ratio: 0.8
   val_ratio: 0.1
   test_ratio: 0.1
-  max_len: 256
+  max_len: 128
   columns_to_drop:
     - type
     - priority
@@ -27,7 +27,7 @@ data:
     - tag_8
 
 training:
-  batch_size: 32
-  learning_rate: 1.0e-3
-  epochs: 20
+  batch_size: 16
+  learning_rate: 2.0e-5
+  epochs: 4
   num_workers: 0
