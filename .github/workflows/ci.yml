@@ -26,4 +26,5 @@ jobs:
           pip install transformers "fastapi[standard]" httpx pyyaml pytest
 
       - name: Run tests
-        run: pytest -v
+        run: python -m pytest -v
+ 
