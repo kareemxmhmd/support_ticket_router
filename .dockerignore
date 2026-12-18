@@ -1,0 +1,13 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+data/
+notebooks/
+tests/
+scripts/
+artifacts/learning_curve.png
+artifacts/metrics.json
+README.md
+SPEC.md
