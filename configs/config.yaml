@@ -29,5 +29,5 @@ data:
 training:
   batch_size: 32
   learning_rate: 1.0e-3
-  epochs: 10
+  epochs: 20
   num_workers: 0
