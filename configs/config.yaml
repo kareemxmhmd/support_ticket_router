@@ -1,45 +1,33 @@
-project:
-  name: support_ticket_router
-  seed: 42
+seed: 42
+
+paths:
+  raw_data: data/raw/aa_dataset-tickets-multi-lang-5-2-50-version.csv
+  processed_data: data/processed/tickets_en_clean.csv
+  splits_dir: data/splits
+  artifacts_dir: artifacts
 
 data:
-  raw_path: data/raw/aa_dataset-tickets-multi-lang-5-2-50-version.csv
-  processed_path: data/processed/tickets_en_clean.csv
-  splits_dir: data/splits
-  text_column: text
-  label_column: queue
+  language: en
   train_ratio: 0.8
   val_ratio: 0.1
   test_ratio: 0.1
-  stratify: true
-
-model:
-  pretrained_model_name: distilbert-base-uncased
-  max_length: 256
-  dropout: 0.2
+  max_len: 256
+  columns_to_drop:
+    - type
+    - priority
+    - answer
+    - version
+    - tag_1
+    - tag_2
+    - tag_3
+    - tag_4
+    - tag_5
+    - tag_6
+    - tag_7
+    - tag_8
 
 training:
-  output_dir: artifacts
   batch_size: 32
-  eval_batch_size: 64
-  epochs: 5
-  learning_rate: 2.0e-5
-  weight_decay: 0.01
-  warmup_ratio: 0.1
-  scheduler: linear
-  gradient_clip_norm: 1.0
-  early_stopping_patience: 2
-  metric_for_best_model: f1_macro
-  fp16: true
-
-evaluation:
-  metrics:
-    - accuracy
-    - f1_macro
-    - f1_weighted
-
-serving:
-  host: 0.0.0.0
-  port: 8000
-  model_dir: artifacts/checkpoints/best_model
-  confidence_threshold: 0.5
+  learning_rate: 1.0e-3
+  epochs: 10
+  num_workers: 0
