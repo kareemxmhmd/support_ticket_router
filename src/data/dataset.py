@@ -32,6 +32,12 @@ class TicketDataset(Dataset):
         max_len: int,
         label_map: dict[str, int],
     ) -> None:
+        if len(texts) != len(labels):
+            raise ValueError(
+                f"texts and labels must have the same length, got {len(texts)} and {len(labels)}"
+            )
+        if max_len <= 0:
+            raise ValueError(f"max_len must be > 0, got {max_len}")
 
         self.texts = list(texts)
         self.labels = list(labels)
