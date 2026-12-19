@@ -149,7 +149,8 @@ support-ticket-router/
 ├── .dockerignore
 ├── .gitignore
 ├── Dockerfile
-└── README.md
+├── README.md
+└── requirements.txt
 ```
 
 ---
